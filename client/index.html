@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filmora - API Film - Latif Junia Angreani - 23670052</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #10111b;
+    --panel: #191b29;
+    --panel2: #202234;
+    --purple: #8b5cf6;
+    --purple2: #a78bfa;
+    --text: #f5f3ff;
+    --muted: #999bb0;
+    --border: #303247;
+    --green: #34d399;
+    --red: #fb7185;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, select { font: inherit; }
+
+button {
+    border: 0;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover { transform: translateY(-2px); }
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at top left, #39256b 0, transparent 35%),
+      radial-gradient(circle at bottom right, #25245c 0, transparent 35%),
+      var(--bg);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--panel);
+    padding: 38px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 25px 70px #0007;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.logo-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--purple), #5b4de3);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.login-card h1 {
+    font-size: 27px;
+    margin: 32px 0 8px;
+}
+
+.subtitle { color: var(--muted); font-size: 14px; }
+
+label {
+    display: block;
+    font-size: 13px;
+    margin: 18px 0 8px;
+    color: #d5d3e5;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px 14px;
+    color: var(--text);
+    background: #111321;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+}
+
+input:focus, select:focus { border-color: var(--purple); }
+
+.btn {
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(135deg, var(--purple), #6545db);
+}
+
+.btn-primary:hover { box-shadow: 0 8px 25px #8b5cf655; }
+
+.btn-secondary {
+    background: var(--panel2);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-danger { background: #522432; color: #ff9aaa; }
+.btn-small { padding: 8px 11px; font-size: 12px; }
+
+.login-card .btn { width: 100%; margin-top: 24px; }
+
+.login-note {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+#app { display: none; }
+
+.sidebar {
+    width: 245px;
+    background: #171927;
+    border-right: 1px solid var(--border);
+    position: fixed;
+    inset: 0 auto 0 0;
+    padding: 25px 18px;
+}
+
+.sidebar .logo { margin: 5px 8px 45px; }
+
+.menu-title {
+    color: #777990;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 25px 12px 12px;
+}
+
+.menu-item {
+    display: block;
+    color: #aaaabd;
+    padding: 13px 14px;
+    border-radius: 10px;
+    margin: 5px 0;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.menu-item.active, .menu-item:hover {
+    color: white;
+    background: #30264e;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+}
+
+.main {
+    margin-left: 245px;
+    padding: 30px 35px;
+    max-width: 1600px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.topbar h1 { margin: 0; font-size: 25px; }
+.topbar p { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 14px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #49347b;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.profile small { color: var(--muted); display: block; margin-top: 4px; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card, .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.stat-card { padding: 22px; }
+.stat-card p { color: var(--muted); font-size: 13px; margin: 0 0 13px; }
+.stat-card h2 { margin: 0; font-size: 29px; }
+
+.stat-icon {
+    float: right;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #342653;
+    font-size: 20px;
+}
+
+.panel { padding: 24px; margin-bottom: 22px; }
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.panel-header h2 { font-size: 17px; margin: 0; }
+
+.search {
+    width: 260px;
+    max-width: 100%;
+    padding: 10px 13px;
+}
+
+.table-wrap { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    color: #9294aa;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: .7px;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #292b3d;
+    font-size: 13px;
+}
+
+tbody tr:hover { background: #ffffff06; }
+
+.badge {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #30264e;
+    color: #c4b5fd;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.rating { color: #fbbf24; font-weight: 700; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 18px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.message {
+    display: none;
+    padding: 14px 17px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.message.success { display: block; background: #12392f; color: #8de8c6; }
+.message.error { display: block; background: #48232c; color: #ffadb9; }
+.message.info { display: block; background: #29264b; color: #c4b5fd; }
+
+.empty { color: var(--muted); text-align: center; padding: 30px; }
+
+.role-note { color: var(--muted); font-size: 12px; margin-top: 15px; }
+
+@media(max-width: 900px) {
+    .sidebar { width: 75px; padding: 20px 10px; }
+    .sidebar .logo { margin: 5px 5px 40px; }
+    .sidebar .logo-text, .menu-title, .menu-label, .sidebar-bottom span { display: none; }
+    .menu-item { text-align: center; font-size: 20px; padding: 14px 5px; }
+    .main { margin-left: 75px; padding: 25px 20px; }
+}
+
+@media(max-width: 600px) {
+    .main { padding: 20px 13px; }
+    .topbar { align-items: flex-start; flex-direction: column; }
+    .stats { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .login-card { padding: 27px; }
+    .panel { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN LOGIN -->
+<section class="login-page" id="loginPage">
+    <div class="login-card">
+        <div class="logo">
+            <div class="logo-icon">🎬</div>
+            <span>Filmora</span>
+        </div>
+
+        <h1>Selamat Datang</h1>
+        <p class="subtitle">Masuk untuk mengelola koleksi film.</p>
+
+        <label>Username</label>
+        <input id="username" placeholder="Masukkan username" autocomplete="username">
+
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Masukkan password" autocomplete="current-password">
+
+        <button class="btn btn-primary" onclick="login()">Masuk ke Dashboard</button>
+
+        <div id="loginMessage" class="login-note">
+            Sistem Informasi Manajemen Film<br>
+            API Film • JWT Authentication
+        </div>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<div id="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🎬</div>
+            <span class="logo-text">Filmora</span>
+        </div>
+
+        <div class="menu-title">MENU UTAMA</div>
+        <a class="menu-item active" href="#dashboard">▦ <span class="menu-label">Dashboard</span></a>
+        <a class="menu-item" href="#daftarFilm">🎞 <span class="menu-label">Data Film</span></a>
+        <a class="menu-item admin-only" href="#formFilm">＋ <span class="menu-label">Tambah Film</span></a>
+        <a class="menu-item admin-only" href="#logPanel">▤ <span class="menu-label">Log API</span></a>
+
+        <div class="sidebar-bottom">
+            <button class="btn btn-secondary" style="width:100%" onclick="logout()">↪ <span>Logout</span></button>
+        </div>
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+    <div>
+        <h1>Dashboard Aplikasi Film</h1>
+        <p>
+            Sistem Informasi Pengelolaan Film |
+            Latif Junia Angreani |
+            NIM: 23670052
+        </p>
+    </div>
+
+            <div class="profile">
+                <div class="avatar" id="avatar">U</div>
+                <div>
+                    <strong id="namaPengguna">Pengguna</strong>
+                    <small id="rolePengguna">User</small>
+                </div>
+            </div>
+        </header>
+
+        <div id="pesan" class="message"></div>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-icon">🎬</span>
+                <p>Total Film</p>
+                <h2 id="totalFilm">0</h2>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">⭐</span>
+                <p>Rata-rata Rating</p>
+                <h2 id="rataRating">0.0</h2>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">👤</span>
+                <p>Login Sebagai</p>
+                <h2 id="jenisRole" style="font-size:22px">User</h2>
+            </div>
+        </section>
+
+        <!-- DAFTAR FILM -->
+        <section class="panel" id="daftarFilm">
+            <div class="panel-header">
+                <h2>🎞 Daftar Koleksi Film</h2>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                    <input class="search" id="cariFilm" placeholder="Cari judul atau genre..." oninput="tampilkanFilm()">
+                    <button class="btn btn-primary" onclick="muatFilm()">↻ Refresh</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>KODE FILM</th>
+                            <th>JUDUL FILM</th>
+                            <th>GENRE</th>
+                            <th>DURASI</th>
+                            <th>RATING</th>
+                            <th class="admin-only">AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelFilm">
+                        <tr><td colspan="7" class="empty">Belum ada data film.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="role-note" id="catatanRole"></p>
+        </section>
+
+        <!-- FORM TAMBAH DAN EDIT -->
+        <section class="panel admin-only" id="formFilm">
+            <div class="panel-header">
+                <h2 id="judulForm">＋ Tambah Film Baru</h2>
+            </div>
+
+            <input type="hidden" id="filmId">
+
+            <div class="form-grid">
+                <div>
+                    <label>Kode Film</label>
+                    <input id="kodeFilm" placeholder="Contoh: FLM006">
+                </div>
+                <div>
+                    <label>Judul Film</label>
+                    <input id="judulFilm" placeholder="Masukkan judul film">
+                </div>
+                <div>
+                    <label>Genre</label>
+                    <input id="genreFilm" placeholder="Contoh: Action, Drama">
+                </div>
+                <div>
+                    <label>Durasi (menit)</label>
+                    <input id="durasiFilm" type="number" min="1" placeholder="Contoh: 120">
+                </div>
+                <div>
+                    <label>Rating (0–10)</label>
+                    <input id="ratingFilm" type="number" min="0" max="10" step="0.1" placeholder="Contoh: 8.5">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="simpanFilm()">Simpan Film</button>
+                <button class="btn btn-secondary" onclick="resetForm()">Batal</button>
+            </div>
+        </section>
+
+        <!-- LOG API -->
+        <section class="panel admin-only" id="logPanel">
+            <div class="panel-header">
+                <h2>▤ Aktivitas Log API</h2>
+                <button class="btn btn-secondary" onclick="muatLog()">Muat Log</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>WAKTU</th>
+                            <th>USER</th>
+                            <th>METHOD</th>
+                            <th>ENDPOINT</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelLog">
+                        <tr><td colspan="5" class="empty">Klik Muat Log untuk melihat aktivitas.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="role-note">Filmora • Sistem Informasi Manajemen Film • API berbasis PHP dan MySQL</p>
+
+    </main>
+</div>
+
+<script>
+
+const API_URL = 'http://127.0.0.1:8000/api/v1';
+
+// Isi API Key dengan nilai yang sama seperti environment server.
+const API_KEY = 'ed7f41b53901e5092512514de55d100abc02d30798d88c5e90ed83255ce493b3';
+
+let accessToken = null;
+
+async function kirim(endpoint, method = 'GET', data = null) {
+    const headers = {
+        'Accept': 'application/json',
+        'X-API-Key': API_KEY
+    };
+
+    if (data !== null) {
+        headers['Content-Type'] = 'application/json';
+    }
+
+    if (accessToken) {
+        headers['Authorization'] = `Bearer ${accessToken}`;
+    }
+
+    const options = {
+        method,
+        headers
+    };
+
+    if (data !== null) {
+        options.body = JSON.stringify(data);
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}${endpoint}`,
+            options
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || `HTTP ${response.status}`
+            );
+        }
+
+        return result;
+
+    } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+    }
+}
+
+
+// Mengambil pesan dari server
+function pesan(teks, tipe = 'info') {
+    const el = document.getElementById('pesan');
+    el.textContent = teks;
+    el.className = 'message ' + tipe;
+}
+
+// Mengirim request ke API
+async function kirim(method, path, data = null) {
+    const headers = { 'Content-Type': 'application/json' };
+
+    if (token) {
+        headers['Authorization'] = 'Bearer ' + token;
+    }
+
+    try {
+        const response = await fetch(API + path, {
+            method: method,
+            headers: headers,
+            body: data !== null ? JSON.stringify(data) : undefined
+        });
+
+        const teks = await response.text();
+        let hasil;
+        try {
+          hasil = JSON.parse(teks);
+        } catch {
+          hasil = { pesan: teks || 'Respons server tidak valid.' };
+        }
+
+return {
+    status: response.status,
+    hasil: hasil
+};
+
+        return {
+            status: response.status,
+            hasil: hasil
+        };
+    } catch (error) {
+        return {
+            status: 0,
+            hasil: { pesan: 'Server tidak dapat dihubungi. Periksa Laragon dan alamat API.' }
+        };
+    }
+}
+
+// LOGIN
+async function login() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!username || !password) {
+        document.getElementById('loginMessage').textContent =
+            'Username dan password wajib diisi.';
+        return;
+    }
+
+    const hasil = await kirim('POST', '/login', {
+        username: username,
+        password: password
+    });
+
+    if (hasil.status !== 200) {
+        document.getElementById('loginMessage').textContent =
+            hasil.hasil.pesan || 'Login gagal.';
+        return;
+    }
+
+    const data = hasil.hasil;
+
+    // Mendukung nama properti token yang digunakan server
+    token = data.access_token || data.token;
+
+    if (!token) {
+        document.getElementById('loginMessage').textContent =
+            'Login berhasil, tetapi token tidak ditemukan pada response server.';
+        return;
+    }
+
+    const user = data.user || data.data || {};
+
+    role = user.role || data.role || '';
+
+    document.getElementById('namaPengguna').textContent =
+        user.username || data.username || username;
+
+    document.getElementById('rolePengguna').textContent = role;
+    document.getElementById('jenisRole').textContent = role.toUpperCase();
+    document.getElementById('avatar').textContent =
+        (user.username || username).charAt(0).toUpperCase();
+
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+
+    aturHakAkses();
+    pesan('Login berhasil. Selamat datang di Dashboard Film!', 'success');
+    await muatFilm();
+}
+
+// Menampilkan fitur sesuai role
+function aturHakAkses() {
+    document.querySelectorAll('.admin-only').forEach(el => {
+        el.style.display = role === 'admin' ? '' : 'none';
+    });
+
+    document.getElementById('catatanRole').textContent =
+        role === 'admin'
+        ? 'Anda login sebagai admin dan memiliki akses pengelolaan data film.'
+        : 'Anda login sebagai user. Anda hanya dapat melihat daftar film.';
+}
+
+// LOGOUT
+async function logout() {
+    if (token) {
+        await kirim('POST', '/logout', {});
+    }
+
+    token = null;
+    role = '';
+    daftarFilm = [];
+
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'grid';
+    document.getElementById('password').value = '';
+    document.getElementById('loginMessage').textContent =
+        'Anda sudah logout. Silakan login kembali.';
+}
+
+// READ: Mengambil daftar film
+async function muatFilm() {
+    const r = await kirim('GET', '/film');
+
+    if (r.status !== 200) {
+        pesan(r.hasil.pesan || 'Gagal mengambil data film.', 'error');
+        return;
+    }
+
+    daftarFilm = r.hasil.data || [];
+    tampilkanFilm();
+
+    document.getElementById('totalFilm').textContent = daftarFilm.length;
+
+    const totalRating = daftarFilm.reduce(
+        (total, film) => total + Number(film.rating || 0), 0
+    );
+
+    const rata = daftarFilm.length
+        ? (totalRating / daftarFilm.length).toFixed(1)
+        : '0.0';
+
+    document.getElementById('rataRating').textContent = rata;
+
+    pesan('Data film berhasil dimuat.', 'success');
+}
+
+// Menampilkan data film pada tabel
+function tampilkanFilm() {
+    const cari = document.getElementById('cariFilm').value.toLowerCase();
+
+    const hasil = daftarFilm.filter(film =>
+        String(film.judul).toLowerCase().includes(cari) ||
+        String(film.genre).toLowerCase().includes(cari) ||
+        String(film.kode_film).toLowerCase().includes(cari)
+    );
+
+    const tabel = document.getElementById('tabelFilm');
+
+    if (hasil.length === 0) {
+        tabel.innerHTML =
+            '<tr><td colspan="7" class="empty">Data film tidak ditemukan.</td></tr>';
+        return;
+    }
+
+    tabel.innerHTML = hasil.map(film => `
+        <tr>
+            <td>${esc(film.id)}</td>
+            <td>${esc(film.kode_film)}</td>
+            <td><strong>${esc(film.judul)}</strong></td>
+            <td><span class="badge">${esc(film.genre)}</span></td>
+            <td>${esc(film.durasi_menit)} menit</td>
+            <td><span class="rating">★ ${esc(film.rating)}</span></td>
+            <td class="${role === 'admin' ? '' : 'admin-only'}">
+                ${role === 'admin' ? `
+                    <button class="btn btn-secondary btn-small"
+                        onclick="editFilm(${Number(film.id)})">Edit</button>
+                    <button class="btn btn-danger btn-small"
+                        onclick="hapusFilm(${Number(film.id)})">Hapus</button>
+                ` : ''}
+            </td>
+        </tr>
+    `).join('');
+}
+
+// CREATE dan UPDATE
+async function simpanFilm() {
+    const id = document.getElementById('filmId').value;
+
+    const data = {
+        kode_film: document.getElementById('kodeFilm').value.trim(),
+        judul: document.getElementById('judulFilm').value.trim(),
+        genre: document.getElementById('genreFilm').value.trim(),
+        durasi_menit: Number(document.getElementById('durasiFilm').value),
+        rating: Number(document.getElementById('ratingFilm').value)
+    };
+
+    if (
+        !data.kode_film ||
+        !data.judul ||
+        !data.genre ||
+        !document.getElementById('durasiFilm').value ||
+        document.getElementById('ratingFilm').value === ''
+    ) {
+        pesan('Semua kolom wajib diisi.', 'error');
+        return;
+    }
+
+    const method = id ? 'PUT' : 'POST';
+    const path = id ? '/film/' + encodeURIComponent(id) : '/film';
+
+    const r = await kirim(method, path, data);
+
+    if (r.status === 200 || r.status === 201) {
+        pesan(r.hasil.pesan || 'Data film berhasil disimpan.', 'success');
+        resetForm();
+        await muatFilm();
+    } else {
+        pesan(
+            r.hasil.pesan || 'Gagal menyimpan data. HTTP ' + r.status,
+            'error'
+        );
+    }
+}
+
+// Mengisi form untuk edit
+function editFilm(id) {
+    const film = daftarFilm.find(
+        item => Number(item.id) === Number(id)
+    );
+
+    if (!film) {
+        pesan('Data film tidak ditemukan.', 'error');
+        return;
+    }
+
+    document.getElementById('filmId').value = film.id;
+    document.getElementById('kodeFilm').value = film.kode_film;
+    document.getElementById('judulFilm').value = film.judul;
+    document.getElementById('genreFilm').value = film.genre;
+    document.getElementById('durasiFilm').value = film.durasi_menit;
+    document.getElementById('ratingFilm').value = film.rating;
+
+    document.getElementById('judulForm').textContent = '✎ Edit Data Film';
+
+    document.getElementById('formFilm').scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+
+    pesan('Silakan ubah data film, lalu klik Simpan Film.', 'info');
+}
+
+// DELETE
+async function hapusFilm(id) {
+    if (!confirm('Apakah kamu yakin ingin menghapus film ini?')) {
+        return;
+    }
+
+    const r = await kirim('DELETE', '/film/' + encodeURIComponent(id));
+
+    if (r.status === 200) {
+        pesan('Film berhasil dihapus.', 'success');
+        await muatFilm();
+    } else {
+        pesan(
+            r.hasil.pesan || 'Gagal menghapus film. HTTP ' + r.status,
+            'error'
+        );
+    }
+}
+
+// Mengosongkan form
+function resetForm() {
+    document.getElementById('filmId').value = '';
+    document.getElementById('kodeFilm').value = '';
+    document.getElementById('judulFilm').value = '';
+    document.getElementById('genreFilm').value = '';
+    document.getElementById('durasiFilm').value = '';
+    document.getElementById('ratingFilm').value = '';
+    document.getElementById('judulForm').textContent = '＋ Tambah Film Baru';
+}
+
+// LOG API
+async function muatLog() {
+    const r = await kirim('GET', '/log');
+
+    if (r.status !== 200) {
+        pesan(r.hasil.pesan || 'Gagal memuat log API.', 'error');
+        return;
+    }
+
+    const data = r.hasil.data || [];
+    const tabel = document.getElementById('tabelLog');
+
+    if (data.length === 0) {
+        tabel.innerHTML =
+            '<tr><td colspan="5" class="empty">Belum ada aktivitas.</td></tr>';
+        return;
+    }
+
+    tabel.innerHTML = data.map(log => `
+        <tr>
+            <td>${esc(log.waktu)}</td>
+            <td>${esc(log.username || '-')}</td>
+            <td>${esc(log.method)}</td>
+            <td>${esc(log.path)}</td>
+            <td>${esc(log.status)}</td>
+        </tr>
+    `).join('');
+
+    pesan('Log aktivitas berhasil dimuat.', 'success');
+}
+
+// Mencegah teks dari database dijalankan sebagai HTML
+function esc(teks) {
+    return String(teks ?? '').replace(/[&<>"']/g, karakter => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[karakter]);
+}
+</script>
+
+</body>
+</html>
